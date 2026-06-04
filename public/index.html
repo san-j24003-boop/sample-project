@@ -1,1 +1,1260 @@
-J24003
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio | 自己紹介</title>
+  <meta name="description" content="モダンなデザインで構成された自己紹介ポートフォリオページです。スキルセット、経歴、プロジェクト実績を紹介しています。">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* CSS Variables & Theme */
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent-color: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-light: #e0e7ff;
+      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      --accent-gradient-hover: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+      --glow-color: rgba(99, 102, 241, 0.15);
+      --border-color: #e2e8f0;
+      --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      --card-shadow-hover: 0 20px 25px -5px rgba(99, 102, 241, 0.1), 0 10px 10px -6px rgba(99, 102, 241, 0.05);
+      --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Abstract Background Shapes */
+    .bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.5;
+    }
+
+    .bg-shape-1 {
+      top: -10%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, rgba(224, 231, 255, 0) 70%);
+    }
+
+    .bg-shape-2 {
+      top: 50%;
+      left: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(165, 180, 252, 0.2) 0%, rgba(224, 231, 255, 0) 70%);
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background-color: rgba(248, 250, 252, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      transition: var(--transition-base);
+    }
+
+    header.scrolled {
+      padding: 8px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      transition: var(--transition-base);
+    }
+
+    header.scrolled .nav-container {
+      height: 60px;
+    }
+
+    .logo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition-base);
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-gradient);
+      transition: var(--transition-base);
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-color);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Section Styles */
+    section {
+      padding: 100px 0 60px 0;
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.25rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 48px;
+      position: relative;
+      letter-spacing: -0.5px;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 4px;
+      background: var(--accent-gradient);
+      margin: 12px auto 0 auto;
+      border-radius: 2px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-top: 160px;
+      padding-bottom: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    .hero-content {
+      flex: 1;
+      max-width: 580px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--accent-light);
+      color: var(--accent-color);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      animation: badgePulse 2s infinite;
+    }
+
+    @keyframes badgePulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+      }
+
+      70% {
+        box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+      }
+    }
+
+    .hero-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -1.5px;
+    }
+
+    .hero-title span {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 36px;
+      font-weight: 400;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: var(--transition-base);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: white;
+      border: none;
+      box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-gradient-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+    }
+
+    .btn-secondary {
+      background-color: var(--card-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+    }
+
+    .btn-secondary:hover {
+      background-color: #f1f5f9;
+      transform: translateY(-2px);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .social-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: var(--transition-base);
+      box-shadow: var(--card-shadow);
+    }
+
+    .social-icon:hover {
+      background-color: var(--accent-light);
+      color: var(--accent-color);
+      border-color: var(--accent-color);
+      transform: translateY(-3px) rotate(8deg);
+    }
+
+    /* Hero Visual / Avatar */
+    .hero-visual {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      background: var(--accent-gradient);
+      animation: morphing 15s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 15px 35px rgba(79, 70, 229, 0.2);
+    }
+
+    @keyframes morphing {
+      0% {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      }
+
+      25% {
+        border-radius: 58% 42% 75% 25% / 45% 64% 36% 55%;
+      }
+
+      50% {
+        border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
+      }
+
+      75% {
+        border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
+      }
+
+      100% {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      }
+    }
+
+    .avatar-container {
+      width: 93%;
+      height: 93%;
+      background-color: var(--bg-color);
+      border-radius: inherit;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .avatar-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      /* 画像が見つからない場合のために初期状態は非表示 */
+    }
+
+    .avatar-placeholder {
+      width: 100%;
+      height: 100%;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: 'Outfit', sans-serif;
+      font-size: 5rem;
+      font-weight: 800;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-text-card {
+      background-color: var(--card-bg);
+      padding: 40px;
+      border-radius: 24px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+    }
+
+    .about-text-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .about-text-card p {
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+
+    .profile-info-card {
+      background-color: var(--card-bg);
+      padding: 40px;
+      border-radius: 24px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--accent-light);
+      color: var(--accent-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .info-details p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .info-details h4 {
+      font-size: 1rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Skills Section */
+    .skills-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .tab-button {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition-base);
+    }
+
+    .tab-button.active {
+      background: var(--accent-gradient);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 4px 15px rgba(79, 70, 229, 0.2);
+    }
+
+    .skills-content {
+      position: relative;
+      min-height: 250px;
+    }
+
+    .skills-pane {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    .skills-pane.active {
+      display: grid;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .skill-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition-base);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--accent-light);
+    }
+
+    .skill-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .skill-icon-wrapper {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background-color: #f1f5f9;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      transition: var(--transition-base);
+    }
+
+    .skill-card:hover .skill-icon-wrapper {
+      background-color: var(--accent-light);
+      color: var(--accent-color);
+    }
+
+    .skill-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .skill-level-badge {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      background-color: #f1f5f9;
+      border-radius: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-left: auto;
+    }
+
+    .skill-card:hover .skill-level-badge {
+      background-color: var(--accent-color);
+      color: white;
+    }
+
+    .skill-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Experience / Timeline Section */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: var(--border-color);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      position: relative;
+      width: 50%;
+      padding: 0 40px 40px 40px;
+      box-sizing: border-box;
+    }
+
+    .timeline-item:nth-child(odd) {
+      left: 0;
+      text-align: right;
+    }
+
+    .timeline-item:nth-child(even) {
+      left: 50%;
+      text-align: left;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 4px solid var(--accent-color);
+      z-index: 2;
+      transition: var(--transition-base);
+    }
+
+    .timeline-item:nth-child(odd) .timeline-dot {
+      right: -10px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-dot {
+      left: -10px;
+    }
+
+    .timeline-item:hover .timeline-dot {
+      background: var(--accent-color);
+      transform: scale(1.2);
+      box-shadow: 0 0 10px var(--accent-color);
+    }
+
+    .timeline-content {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition-base);
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .timeline-date {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-color);
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .timeline-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .timeline-subtitle {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .timeline-body {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Contact Section */
+    .contact-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 30px;
+      padding: 60px 40px;
+      box-shadow: var(--card-shadow);
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--accent-gradient);
+    }
+
+    .contact-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .contact-card p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin-bottom: 32px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: var(--transition-base);
+    }
+
+    .contact-item i {
+      color: var(--accent-color);
+      font-size: 1.3rem;
+    }
+
+    .contact-item:hover {
+      color: var(--accent-color);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--card-bg);
+      border-top: 1px solid var(--border-color);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin-bottom: 12px;
+    }
+
+    /* Scroll Animation Utility */
+    .fade-in-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      visibility: hidden;
+    }
+
+    .fade-in-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 900px) {
+      section {
+        padding: 80px 0 40px 0;
+      }
+
+      .hero {
+        flex-direction: column-reverse;
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+        gap: 32px;
+      }
+
+      .hero-content {
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-title {
+        font-size: 2.75rem;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+
+      .avatar-wrapper {
+        width: 260px;
+        height: 260px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .timeline::before {
+        left: 20px;
+      }
+
+      .timeline-item {
+        width: 100%;
+        padding-left: 50px;
+        padding-right: 0;
+      }
+
+      .timeline-item:nth-child(odd) {
+        left: 0;
+        text-align: left;
+      }
+
+      .timeline-item:nth-child(even) {
+        left: 0;
+        text-align: left;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-dot {
+        left: 10px;
+        right: auto;
+      }
+
+      .timeline-item:nth-child(even) .timeline-dot {
+        left: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2.25rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .skills-tabs {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .tab-button {
+        width: 100%;
+        text-align: center;
+      }
+
+      .contact-card {
+        padding: 40px 20px;
+      }
+
+      .contact-info {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Abstract Background Elements -->
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <!-- Header Navigation -->
+  <header id="header">
+    <div class="container nav-container">
+      <a href="#" class="logo">MY PORTFOLIO</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="container hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-code"></i> Frontend Web Developer
+      </div>
+      <h1 class="hero-title">Hello, I'm <br><span>有松 和輝</span></h1>
+      <p class="hero-description">
+        Webのテクノロジーを通じて、アイデアを美しく直感的でインタラクティブな形にすることを得意としています。最新のフロントエンド技術を中心に、使いやすさと視覚的な魅力を兼ね備えた体験を提供します。
+      </p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary"><i class="fa-regular fa-envelope"></i> お問い合わせ</a>
+        <a href="#about" class="btn btn-secondary">詳しく知る <i class="fa-solid fa-arrow-down"></i></a>
+      </div>
+      <div class="social-links">
+        <a href="https://github.com" target="_blank" class="social-icon" aria-label="GitHub"><i
+            class="fa-brands fa-github"></i></a>
+        <a href="https://twitter.com" target="_blank" class="social-icon" aria-label="X (Twitter)"><i
+            class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://linkedin.com" target="_blank" class="social-icon" aria-label="LinkedIn"><i
+            class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="avatar-wrapper">
+        <div class="avatar-container">
+          <img src="" alt="山田 太郎" class="avatar-image" id="avatarImage">
+          <div class="avatar-placeholder" id="avatarPlaceholder">YT</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="fade-in-section">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="about-text-card">
+          <h3>ものづくりへの情熱と挑戦</h3>
+          <p>
+            幼少期からものづくりが好きで、Web開発に出会ってからは、自分が書いたコードがリアルタイムに形になる体験に魅了されました。現在はフロントエンド開発を中心に、アクセシビリティやパフォーマンス、そして豊かなアニメーションによるUI/UXデザインに関心を持って活動しています。
+          </p>
+          <p>
+            変化の速い技術トレンドに常にアンテナを張りつつ、本質的な「使いやすさ」や「わかりやすさ」を届けることをポリシーにしています。技術を手段とし、ユーザーに感動を与えるWebサイトづくりを目指しています。
+          </p>
+        </div>
+        <div class="profile-info-card">
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-user"></i></div>
+            <div class="info-details">
+              <p>Name</p>
+              <h4>有松 和輝 (Kazuki Arimatsu)</h4>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="info-details">
+              <p>Location</p>
+              <h4>静岡県, 日本</h4>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-laptop-code"></i></div>
+            <div class="info-details">
+              <p>Role</p>
+              <h4>学生</h4>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="info-details">
+              <p>Education</p>
+              <h4>帝京大学 情報理工学部 在学中</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="fade-in-section">
+    <div class="container">
+      <h2 class="section-title">Skills & Stack</h2>
+
+      <div class="skills-tabs">
+        <button class="tab-button active" onclick="switchTab('frontend')">Frontend</button>
+        <button class="tab-button" onclick="switchTab('backend')">Backend / Tools</button>
+        <button class="tab-button" onclick="switchTab('design')">Design / Other</button>
+      </div>
+
+      <div class="skills-content">
+        <!-- Frontend Pane -->
+        <div class="skills-pane active" id="frontend">
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper"><i class="fa-brands fa-html5"></i></div>
+              <span class="skill-name">HTML5 / CSS3</span>
+              <span class="skill-level-badge">Expert</span>
+            </div>
+            <p class="skill-desc">セマンティックHTML、CSSグリッドやFlexboxを用いたレスポンシブWebデザインの構築、CSS変数によるテーマ管理が得意です。</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper"><i class="fa-brands fa-js"></i></div>
+              <span class="skill-name">JavaScript</span>
+              <span class="skill-level-badge">Advanced</span>
+            </div>
+            <p class="skill-desc">ES6+の記法、DOM操作、非同期処理を深く理解しており、API連携や高度なUIコンポーネントを構築できます。</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper"><i class="fa-brands fa-react"></i></div>
+              <span class="skill-name">React / Next.js</span>
+              <span class="skill-level-badge">Advanced</span>
+            </div>
+            <p class="skill-desc">コンポーネントの共通化、State管理（Hooks）、Next.jsを使用した高速なSSR/SSGサイトの構築経験があります。</p>
+          </div>
+        </div>
+
+        <!-- Backend/Tools Pane -->
+        <div class="skills-pane" id="backend">
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper"><i class="fa-brands fa-node-js"></i></div>
+              <span class="skill-name">Node.js / Express</span>
+              <span class="skill-level-badge">Intermediate</span>
+            </div>
+            <p class="skill-desc">簡単なWebサーバーや、RESTful APIの構築、データベース（MongoDB/SQL）連携を行うことができます。</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper"><i class="fa-brands fa-git-alt"></i></div>
+              <span class="skill-name">Git / GitHub</span>
+              <span class="skill-level-badge">Advanced</span>
+            </div>
+            <p class="skill-desc">Gitフローに基づいた複数人でのバージョン管理、GitHub Pull RequestやIssuesを用いた協調開発に慣れています。</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper"><i class="fa-brands fa-docker"></i></div>
+              <span class="skill-name">Docker</span>
+              <span class="skill-level-badge">Intermediate</span>
+            </div>
+            <p class="skill-desc">ローカル開発環境のコンテナ化、簡単なマルチコンテナアプリの構成（docker-compose）が可能です。</p>
+          </div>
+        </div>
+
+        <!-- Design/Other Pane -->
+        <div class="skills-pane" id="design">
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper"><i class="fa-brands fa-figma"></i></div>
+              <span class="skill-name">Figma</span>
+              <span class="skill-level-badge">Advanced</span>
+            </div>
+            <p class="skill-desc">UI/UXプロトタイプの設計、ワイヤーフレームの構築、コンポーネント化されたデザイントークンの設計が可能です。</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <span class="skill-name">UI/UX Design</span>
+              <span class="skill-level-badge">Intermediate</span>
+            </div>
+            <p class="skill-desc">人間工学に基づくレイアウト設計やカラーセオリー、モーションによる直感的な操作感の提供を意識しています。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="fade-in-section">
+    <div class="container">
+      <h2 class="section-title">My Experience</h2>
+      <div class="timeline">
+
+        <!-- Timeline Item 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2023 - 現在</span>
+            <h3 class="timeline-title">産業技術専門学校</h3>
+            <h4 class="timeline-subtitle">活動内容</h4>
+            <p class="timeline-body">ITの勉強及び資格取得のために勉強</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2021 - 2023</span>
+            <h3 class="timeline-title">静岡北高校</h3>
+            <h4 class="timeline-subtitle">活動内容</h4>
+            <p class="timeline-body">産業技術専門学校に入るため2年から産技の進学コースに入る</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 3 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2018 - 2021</span>
+            <h3 class="timeline-title">焼津豊田中学校</h3>
+            <h4 class="timeline-subtitle">活動内容</h4>
+            <p class="timeline-body">陸上部に所属。リレーで県大会に出場</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="fade-in-section">
+    <div class="container">
+      <div class="contact-card">
+        <h3>Let's build something together!</h3>
+        <p>新しいアイデアや進行中のプロジェクト、デザインのお仕事など、どうぞお気軽にご相談ください。通常、2営業日以内にご返信いたします。</p>
+        <div class="contact-info">
+          <a href="mailto:taro.yamada@example.com" class="contact-item">
+            <i class="fa-regular fa-envelope"></i> san-j24003@sangi.ac.jp
+          </a>
+          <a href="#" class="contact-item">
+            <i class="fa-solid fa-phone"></i> +81 (0)90-0000-0000
+          </a>
+        </div>
+        <div>
+          <a href="mailto:taro.yamada@example.com" class="btn btn-primary">メッセージを送る <i
+              class="fa-solid fa-paper-plane"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Taro Yamada. All rights reserved.</p>
+      <p style="font-size: 0.8rem; color: var(--text-muted);">Designed & Built with <i class="fa-solid fa-heart"
+          style="color: #ef4444;"></i> using Vanilla CSS</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Header Scroll Class Change
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Skills Tab Switch
+    function switchTab(tabId) {
+      // Deactivate all buttons
+      const buttons = document.querySelectorAll('.tab-button');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      // Deactivate all panes
+      const panes = document.querySelectorAll('.skills-pane');
+      panes.forEach(pane => pane.classList.remove('active'));
+
+      // Find trigger button and activate it
+      const eventTarget = window.event ? window.event.target : null;
+      if (eventTarget) {
+        eventTarget.classList.add('active');
+      } else {
+        // Fallback search
+        const btnList = Array.from(buttons);
+        const matchBtn = btnList.find(b => b.getAttribute('onclick').includes(tabId));
+        if (matchBtn) matchBtn.classList.add('active');
+      }
+
+      // Activate selected pane
+      const selectedPane = document.getElementById(tabId);
+      if (selectedPane) {
+        selectedPane.classList.add('active');
+      }
+    }
+
+    // Scroll Fade-in Animation using Intersection Observer
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.15
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          // Once visible, stop observing
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    const fadeSections = document.querySelectorAll('.fade-in-section');
+    fadeSections.forEach(section => {
+      observer.observe(section);
+    });
+
+    // Profile Image Fallback Handler (If user places assets/avatar.jpg later)
+    window.addEventListener('DOMContentLoaded', () => {
+      const img = new Image();
+      const avatarPath = 'assets/avatar.jpg'; // Relative path as per rules
+      img.src = avatarPath;
+      img.onload = () => {
+        const avatarImageEl = document.getElementById('avatarImage');
+        const placeholderEl = document.getElementById('avatarPlaceholder');
+
+        // If image elements were fully rendered/uncommented, swap them
+        if (avatarImageEl && placeholderEl) {
+          avatarImageEl.src = avatarPath;
+          avatarImageEl.style.display = 'block';
+          placeholderEl.style.display = 'none';
+        }
+      };
+    });
+  </script>
+</body>
+
+</html>
